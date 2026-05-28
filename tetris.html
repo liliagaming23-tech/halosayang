@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Obeh can 🫪</title>
+  <style>
+    body{
+      margin:0;
+      height:100vh;
+      display:flex;
+      justify-content:center;
+      align-items:center;
+      background:linear-gradient(135deg,#ff9a9e,#fad0c4);
+      font-family:Arial,sans-serif;
+      overflow:hidden;
+    }
+
+    .card{
+      background:white;
+      padding:30px;
+      border-radius:20px;
+      text-align:center;
+      box-shadow:0 10px 25px rgba(0,0,0,0.2);
+      width:320px;
+      position:relative;
+    }
+
+    h1{
+      color:#ff4d6d;
+    }
+
+    p{
+      color:#444;
+      font-size:18px;
+    }
+
+    .btn{
+      margin-top:20px;
+      padding:10px 20px;
+      border:none;
+      border-radius:10px;
+      cursor:pointer;
+      font-size:16px;
+      transition:0.2s;
+    }
+
+    #yes{
+      background:#ff4d6d;
+      color:white;
+    }
+
+    #no{
+      background:#ddd;
+      position:absolute;
+    }
+
+    .heart{
+      position:absolute;
+      color:red;
+      font-size:20px;
+      animation:fall 3s linear infinite;
+    }
+
+    @keyframes fall{
+      0%{
+        transform:translateY(-100px);
+        opacity:1;
+      }
+      100%{
+        transform:translateY(100vh);
+        opacity:0;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="card">
+    <h1>Hai Kamu 😳</h1>
+    <p>Sebenernya aku udah lama mauu ngomongg inii...</p>
+    <p>Kamu udah obeh teu acan? 💩🖕</p>
+
+    <button class="btn" id="yes" onclick="jawabYes()">ACANN 😹</button>
+    <button class="btn" id="no">ENGGEUS 😈</button>
+  </div>
+
+  <script>
+    const noBtn = document.getElementById("no");
+
+    noBtn.addEventListener("mouseover", () => {
+      const x = Math.random() * (window.innerWidth - 100);
+      const y = Math.random() * (window.innerHeight - 50);
+
+      noBtn.style.left = x + "px";
+      noBtn.style.top = y + "px";
+    });
+
+    function jawabYes(){
+      alert("YEAYYY 💖, AKHIRNYAAA TETEHH RACHELL GAA BAUU TAII LAGII🥹.");
+    }
+
+    function bikinHati(){
+      const heart = document.createElement("div");
+      heart.classList.add("heart");
+      heart.innerHTML = "💖";
+
+      heart.style.left = Math.random() * window.innerWidth + "px";
+      heart.style.fontSize = (Math.random() * 20 + 10) + "px";
+
+      document.body.appendChild(heart);
+
+      setTimeout(() => {
+        heart.remove();
+      },3000);
+    }
+
+    setInterval(bikinHati, 300);
+  </script>
+
+</body>
+</html>
